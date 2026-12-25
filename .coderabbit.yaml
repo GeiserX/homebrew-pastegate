@@ -1,0 +1,51 @@
+language: "en-US"
+tone_instructions: "Be direct and concise. No fluff."
+
+reviews:
+  profile: "chill"
+  high_level_summary: true
+  collapse_walkthrough: true
+  poem: false
+  sequence_diagrams: false
+  suggested_reviewers: false
+  auto_review:
+    enabled: true
+    drafts: false
+    ignore_title_keywords:
+      - "WIP"
+      - "DO NOT REVIEW"
+  path_filters:
+    - "!docs/images/**"
+  path_instructions:
+    - path: "Casks/**"
+      instructions: |
+        The version, the url and the sha256 move together: a new version needs a new sha256 taken from that
+        release's published zip, never from a local build. The url points only at a GeiserX/PasteGate release
+        asset. uninstall and zap must leave macOS with its own clipboard settings back. Flag a bare url with no
+        checksum, or sha256 set to :no_check.
+    - path: ".github/workflows/**"
+      instructions: |
+        Actions are pinned to a commit SHA. The job ci-ok is the one required check, so a new job in ci.yml must
+        be in its needs list and in the results it compares.
+  tools:
+    gitleaks:
+      enabled: true
+    actionlint:
+      enabled: true
+    yamllint:
+      enabled: true
+    markdownlint:
+      enabled: true
+    shellcheck:
+      enabled: true
+
+chat:
+  auto_reply: true
+
+knowledge_base:
+  learnings:
+    scope: "local"
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "AGENTS.md"
