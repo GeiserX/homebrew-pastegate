@@ -23,7 +23,9 @@ jobs:
       - name: The cask parses as Ruby
         run: ruby -c Casks/pastegate.rb
       - name: Lint the cask
-        run: brew style Casks/pastegate.rb
+        run: |
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          brew style Casks/pastegate.rb
 
   # The one check to require. It always reports, and passes only when every job passed.
   ci-ok:
